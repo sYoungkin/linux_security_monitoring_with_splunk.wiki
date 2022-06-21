@@ -4,28 +4,27 @@
 
 ## Sysmon for Linux
 
-[[Add-on for Linux Sysmon | Splunkbase](https://splunkbase.splunk.com/app/6176/)](https://splunkbase.splunk.com/app/6176/)
+(https://splunkbase.splunk.com/app/6176/)](https://splunkbase.splunk.com/app/6176/)
 
 ## Application Focused
 
-[[Monitoring Linux - Metrics and Logs Forwarding | Splunkbase](https://splunkbase.splunk.com/app/4768/)](https://splunkbase.splunk.com/app/4768/)
+(https://splunkbase.splunk.com/app/4768/)
 
 ## Observability Oriented
 
-[[Splunk Add-on for Linux | Splunkbase](https://splunkbase.splunk.com/app/3412/)](https://splunkbase.splunk.com/app/3412/)
+(https://splunkbase.splunk.com/app/3412/)](https://splunkbase.splunk.com/app/3412/)
 
 ## Observability & Security
 
-[[Splunk Add-on for Unix and Linux | Splunkbase](https://splunkbase.splunk.com/app/833/)](https://splunkbase.splunk.com/app/833/)
+(https://splunkbase.splunk.com/app/833/)
 
 ## Security Focused
 
-[[Linux Secure Technology Add-On | Splunkbase](https://splunkbase.splunk.com/app/3476/)](https://splunkbase.splunk.com/app/3476/)
+(https://splunkbase.splunk.com/app/3476/)
 
 ## Linux Auditd
 
-[[Linux Auditd | Splunkbase](https://splunkbase.splunk.com/app/2642/)](https://splunkbase.splunk.com/app/2642/)
-
+(https://splunkbase.splunk.com/app/2642/)
 
 # Demo Use Cases
 
