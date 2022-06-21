@@ -4,27 +4,27 @@
 
 ## Sysmon for Linux
 
-(https://splunkbase.splunk.com/app/6176/)
+https://splunkbase.splunk.com/app/6176/
 
 ## Application Focused
 
-(https://splunkbase.splunk.com/app/4768/)
+https://splunkbase.splunk.com/app/4768/
 
 ## Observability Oriented
 
-(https://splunkbase.splunk.com/app/3412/)](https://splunkbase.splunk.com/app/3412/)
+https://splunkbase.splunk.com/app/3412/)](https://splunkbase.splunk.com/app/3412/
 
 ## Observability & Security
 
-(https://splunkbase.splunk.com/app/833/)
+https://splunkbase.splunk.com/app/833/
 
 ## Security Focused
 
-(https://splunkbase.splunk.com/app/3476/)
+https://splunkbase.splunk.com/app/3476/
 
 ## Linux Auditd
 
-(https://splunkbase.splunk.com/app/2642/)
+https://splunkbase.splunk.com/app/2642/
 
 # Demo Use Cases
 
