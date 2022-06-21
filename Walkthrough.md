@@ -99,9 +99,10 @@ Further audit rules for this use case that could be helpful:
 -w /usr/sbin/arp -p x -k recon
 ```
 
-[[atomic-red-team/T1016.md at master · redcanaryco/atomic-red-team](https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1016/T1016.md#atomic-test-3---system-network-configuration-discovery)](https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1016/T1016.md#atomic-test-3---system-network-configuration-discovery)
-
-[[System Network Configuration Discovery](https://attack.mitre.org/techniques/T1016/)](https://attack.mitre.org/techniques/T1016/)
+Atomic-red-team
+https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1016/T1016.md#atomic-test-3---system-network-configuration-discovery
+MITRE
+System Network Configuration Discovery https://attack.mitre.org/techniques/T1016/)](https://attack.mitre.org/techniques/T1016/
 
 ### SAUL Monitoring
 
@@ -119,9 +120,11 @@ Thus, if we want to detect system network configuration discovery, it seems this
 
 Dumping the contents of these files can allow for password cracking. In the case of hashed passwords, one could could a rainbow table to discover the password by finding the corresponding hash from a known base of clear text passwords. John the Ripper also contains the capability for password cracking, using `unshadow` with `/etc/passwd` and `/etc/shadow`****.****
 
-[[OS Credential Dumping: /etc/passwd and /etc/shadow](https://attack.mitre.org/techniques/T1003/008/)](https://attack.mitre.org/techniques/T1003/008/)
+MITRE
+OS Credential Dumping: /etc/passwd and /etc/shadow] https://attack.mitre.org/techniques/T1003/008/
 
-[[atomic-red-team/T1003.008.md at master · redcanaryco/atomic-red-team](https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1003.008/T1003.008.md)](https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1003.008/T1003.008.md)
+Atomic-red-team 
+https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1003.008/T1003.008.md
 
 ### Auditd Monitoring
 
