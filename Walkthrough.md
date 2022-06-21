@@ -4,7 +4,7 @@
 
 ## Sysmon for Linux
 
-(https://splunkbase.splunk.com/app/6176/)](https://splunkbase.splunk.com/app/6176/)
+(https://splunkbase.splunk.com/app/6176/)
 
 ## Application Focused
 
