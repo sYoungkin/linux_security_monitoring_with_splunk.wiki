@@ -66,11 +66,11 @@ In the Auditd App, there are several built-in dashboards. For example, in the Sy
 
 ![image](https://user-images.githubusercontent.com/102901325/174804808-b6ca9eb4-9e24-40bb-b29c-9241cced9551.png)
 
-When using a different SIEM app, such as Splunk Enterprise Security, the Correlation Events table is the most important visualization. It not only gives a great overview of what has happened on system which Auditd has successfully logged, but it also provides a basis for the correlation search logic which will be built in the Splunk ES context:
+When using a different SIEM app, such as Splunk Enterprise Security, the Correlation Events table is the most useful visualization. It not only gives an overview of what has happened on system, which Auditd has successfully logged, but it also provides a basis for the correlation search logic which can be built in the Splunk ES context:
 
 ![image](https://user-images.githubusercontent.com/102901325/174804847-df4a59ff-0a80-4f51-8268-ec9ffaf6a51d.png)
 
-Further audit rules for this use case that could be helpful:
+Further audit rules for this use case that may be helpful:
 
 ```bash
 -w /usr/bin/ping -p x -k recon
@@ -209,7 +209,7 @@ Just as in Test 1, this event is logged because `sudo` was required to read `sha
 
 ## SAUL + Auditd Consideration
 
-Here we will use an additional instance to setup Splunk with Splunk Add-On for Unix and Linux (SAUL) just as before, but we will install and configure auditd as well. Since SAUL has a monitoring input on `/var/log`, the `audit.log` will be monitored. In fact, we need not install the Auditd TA. SAUL has the following stanza in the `props.conf` already for handling the log parsing:
+Here we will use an additional instance to set up Splunk with Splunk Add-On for Unix and Linux (SAUL) just as before, but we will install and configure auditd as well. Since SAUL has a monitoring input on `/var/log`, the `audit.log` will be monitored. In fact, we need not install the Auditd TA. SAUL has the following stanza in the `props.conf` already for handling the log parsing:
 
 ```bash
 [linux_audit]
@@ -265,7 +265,7 @@ Note: similar false positives as before.
 
 - Easy to install
 - Helpful App for SOC overview and building correlation searches
-- Granular, “use case based” configuration
+- Granular, “use case based” configurations
 - Logs only what you need for specific use cases
 
 **Cons**
@@ -275,7 +275,7 @@ Note: similar false positives as before.
 
 **Pro/Cons?**
 
-- No way (as far as I know) to get observability data out of it
+- Not built for observability data 
 - Not supported by Splunk
 
 ## SAUL
@@ -283,10 +283,10 @@ Note: similar false positives as before.
 **Pros**
 
 - Can ingest `audit.log` and parse the events without needing the Auditd TA
-- Observability with elegant dashboards in App
-- Can work with auditd with built in `linux_audit` sourcetype in `props.conf`
+- Observability data ingestion with rudimentary dashboards in App
+- Can work with auditd with built-in `linux_audit` sourcetype in `props.conf`
 
 **Cons**
 
 - No granular logging, i.e., not a “use case based” approach
-- Default monitoring inputs potentially misses A LOT of things we need to detect
+- Default monitoring inputs potentially misses things we want to actually detect
