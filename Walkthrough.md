@@ -62,7 +62,7 @@ Note here that `/sbin/ip` has a symlink to another location, although the `which
 
 ![image](https://user-images.githubusercontent.com/102901325/174804771-1bc22fa0-db7d-441e-9fd6-2883a9683157.png)
 
-Heading over to the Auditd App we can examine some interesting dashboards for these events. For example, in the System Call dashboard we see some visualizations to these recent events:
+In the Auditd App, there are several built-in dashboards. For example, in the System Call dashboard we see some visualizations for these recent events:
 
 ![image](https://user-images.githubusercontent.com/102901325/174804808-b6ca9eb4-9e24-40bb-b29c-9241cced9551.png)
 
