@@ -58,7 +58,7 @@ This is because we have not specified in the audit rules any conditions for audi
 -w /sbin/ifconfig -p x -k T1016_network_discovery
 ```
 
-Note here that `/sbin/ip` has a symlink to another location, although the `which` command specified this binary. The final binary must be given in the `audit.rules`. Executing the script again, we now see many Splunk events and the name of each command given the `a0` field:
+Note here that `/sbin/ip` has a symlink to another location, although the `which` command specified this binary. The final binary must be given in the `audit.rules`. Executing the script again, we now see many Splunk events and the name of each command given in the `a0` field:
 
 ![image](https://user-images.githubusercontent.com/102901325/174804771-1bc22fa0-db7d-441e-9fd6-2883a9683157.png)
 
