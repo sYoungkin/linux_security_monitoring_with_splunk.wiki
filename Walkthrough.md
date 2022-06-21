@@ -101,8 +101,9 @@ Further audit rules for this use case that could be helpful:
 
 Atomic-red-team
 https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1016/T1016.md#atomic-test-3---system-network-configuration-discovery
+
 MITRE
-System Network Configuration Discovery https://attack.mitre.org/techniques/T1016/)](https://attack.mitre.org/techniques/T1016/
+System Network Configuration Discovery https://attack.mitre.org/techniques/T1016/
 
 ### SAUL Monitoring
 
