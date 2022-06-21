@@ -12,7 +12,7 @@ https://splunkbase.splunk.com/app/4768/
 
 ## Observability Oriented
 
-https://splunkbase.splunk.com/app/3412/)](https://splunkbase.splunk.com/app/3412/
+https://splunkbase.splunk.com/app/3412/
 
 ## Observability & Security
 
