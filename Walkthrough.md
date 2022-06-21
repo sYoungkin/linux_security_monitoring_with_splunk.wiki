@@ -122,7 +122,7 @@ Thus, if we want to detect system network configuration discovery, it seems this
 Dumping the contents of these files can allow for password cracking. In the case of hashed passwords, one could could a rainbow table to discover the password by finding the corresponding hash from a known base of clear text passwords. John the Ripper also contains the capability for password cracking, using `unshadow` with `/etc/passwd` and `/etc/shadow`****.****
 
 MITRE
-OS Credential Dumping: /etc/passwd and /etc/shadow] https://attack.mitre.org/techniques/T1003/008/
+OS Credential Dumping: /etc/passwd and /etc/shadow https://attack.mitre.org/techniques/T1003/008/
 
 Atomic-red-team 
 https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1003.008/T1003.008.md
