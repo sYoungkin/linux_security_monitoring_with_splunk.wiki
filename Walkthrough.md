@@ -289,4 +289,4 @@ Note: similar false positives as before.
 **Cons**
 
 - No granular logging, i.e., not a “use case based” approach
-- Default monitoring inputs potentially misses things we want to actually detect
+- Default monitoring inputs potentially miss things we want to actually detect
