@@ -261,63 +261,65 @@ Note: similar false positives as before.
 
 SAL works with Auditd as it has pre-built `props.conf` settings which normalizes the fields to CIM. Change, Authentication, and Endpoint datamodels are covered.
 
-`[source::.../var/log/audit/audit.log(.\d+)?]`
-`sourcetype = linux:audit`
+```bash
+[source::.../var/log/audit/audit.log(.\d+)?]
+sourcetype = linux:audit
 
-`[linux:audit]`
-`category = Operating System`
-`description = Audit events from linux host using monitoring audit logs`
-`SHOULD_LINEMERGE = false`
-`TIME_PREFIX = msg=audit\(`
-`TIME_FORMAT = %s.%3N`
-`MAX_TIMESTAMP_LOOKAHEAD = 12`
-`FIELDALIAS-subj = subj AS subject`
-`FIELDALIAS-obj = obj AS object`
-`REPORT-event_id = event_id`
-`REPORT-op = op`
-`REPORT-subject = subject`
-`REPORT-object = object`
+[linux:audit]
+category = Operating System
+description = Audit events from linux host using monitoring audit logs
+SHOULD_LINEMERGE = false
+TIME_PREFIX = msg=audit\(
+TIME_FORMAT = %s.%3N
+MAX_TIMESTAMP_LOOKAHEAD = 12
+FIELDALIAS-subj = subj AS subject
+FIELDALIAS-obj = obj AS object
+REPORT-event_id = event_id
+REPORT-op = op
+REPORT-subject = subject
+REPORT-object = object
 
-`EVAL-vendor_product = "Linux Audit"`
-`FIELDALIAS-host = host AS dest`
+EVAL-vendor_product = "Linux Audit"
+FIELDALIAS-host = host AS dest
 
-`# DM Endpoint.Processes`
-`EVAL-process = if(type=="USER_CMD" AND isnotnull(cmd), if(match(cmd,"^[0-9A-F]+$"),urldecode(replace(cmd,"([0-9A-F]{2})","%\1")),cmd), fillnull)`
-`EVAL-process_current_directory = if(type=="USER_CMD" AND isnotnull(cwd), cwd, fillnull)`
-`EVAL-process_id = if(type=="USER_CMD" AND isnotnull(pid), pid, fillnull)`
-`EVAL-process_path = mvindex(split(if(match(cmd,"^[0-9A-F]+$"),urldecode(replace(cmd,"([0-9A-F]{2})","%\1")),cmd)," "),0)`
-`EVAL-process_exec = mvindex(split(if(match(cmd,"^[0-9A-F]+$"),urldecode(replace(cmd,"([0-9A-F]{2})","%\1")),cmd)," "),0)`
-`EVAL-process_name =  mvindex(split(mvindex(split(if(match(cmd,"^[0-9A-F]+$"),urldecode(replace(cmd,"([0-9A-F]{2})","%\1")),cmd)," "),0),"/"),-1)`
+# DM Endpoint.Processes
+EVAL-process = if(type=="USER_CMD" AND isnotnull(cmd), if(match(cmd,"^[0-9A-F]+$"),urldecode(replace(cmd,"([0-9A-F]{2})","%\1")),cmd), fillnull)
+EVAL-process_current_directory = if(type=="USER_CMD" AND isnotnull(cwd), cwd, fillnull)
+EVAL-process_id = if(type=="USER_CMD" AND isnotnull(pid), pid, fillnull)
+EVAL-process_path = mvindex(split(if(match(cmd,"^[0-9A-F]+$"),urldecode(replace(cmd,"([0-9A-F]{2})","%\1")),cmd)," "),0)
+EVAL-process_exec = mvindex(split(if(match(cmd,"^[0-9A-F]+$"),urldecode(replace(cmd,"([0-9A-F]{2})","%\1")),cmd)," "),0)
+EVAL-process_name =  mvindex(split(mvindex(split(if(match(cmd,"^[0-9A-F]+$"),urldecode(replace(cmd,"([0-9A-F]{2})","%\1")),cmd)," "),0),"/"),-1)
 
-`# # DM Authentication:Authentication`
-`EVAL-src = if(type IN ("LOGIN", "USER_LOGIN", "USER_START", "CRED_ACQ") AND isnotnull(hostname) AND hostname!="?", hostname, fillnull)`
-`EVAL-src_ip = if(type IN ("LOGIN", "USER_LOGIN", "USER_START", "CRED_ACQ") AND isnotnull(addr) AND addr!="?", addr, fillnull)`
-`EVAL-signature = if(type IN ("LOGIN", "USER_LOGIN", "USER_START", "CRED_ACQ") AND isnotnull(type), type, fillnull)    `
-`EVAL-signature_id = if(type IN ("LOGIN", "USER_LOGIN", "USER_START", "CRED_ACQ") AND isnotnull(event_id), event_id, fillnull)`
-`EVAL-app = if(type IN ("LOGIN", "USER_LOGIN", "USER_START", "CRED_ACQ") AND isnotnull(exe), exe, fillnull)`
-`EVAL-reason = if(type IN ("USER_LOGIN") AND isnotnull(acct) AND match(acct,"^[0-9A-F]+$"), mvindex(split(mvindex(split(urldecode(replace(acct,"([0-9A-F]{2})","%\1")),"("),1),")"),0), fillnull)`
-`EVAL-src_user = if(type IN ("USER_START") AND isnotnull(AUID), AUID, fillnull)`
-`EVAL-src_user_id = if(type IN ("USER_START") AND isnotnull(auid), auid, fillnull)`
+# # DM Authentication:Authentication
+EVAL-src = if(type IN ("LOGIN", "USER_LOGIN", "USER_START", "CRED_ACQ") AND isnotnull(hostname) AND hostname!="?", hostname, fillnull)
+EVAL-src_ip = if(type IN ("LOGIN", "USER_LOGIN", "USER_START", "CRED_ACQ") AND isnotnull(addr) AND addr!="?", addr, fillnull)
+EVAL-signature = if(type IN ("LOGIN", "USER_LOGIN", "USER_START", "CRED_ACQ") AND isnotnull(type), type, fillnull)    
+EVAL-signature_id = if(type IN ("LOGIN", "USER_LOGIN", "USER_START", "CRED_ACQ") AND isnotnull(event_id), event_id, fillnull)
+EVAL-app = if(type IN ("LOGIN", "USER_LOGIN", "USER_START", "CRED_ACQ") AND isnotnull(exe), exe, fillnull)
+EVAL-reason = if(type IN ("USER_LOGIN") AND isnotnull(acct) AND match(acct,"^[0-9A-F]+$"), mvindex(split(mvindex(split(urldecode(replace(acct,"([0-9A-F]{2})","%\1")),"("),1),")"),0), fillnull)
+EVAL-src_user = if(type IN ("USER_START") AND isnotnull(AUID), AUID, fillnull)
+EVAL-src_user_id = if(type IN ("USER_START") AND isnotnull(auid), auid, fillnull)
 
-`# DM Change:Account_Management`
-`EVAL-change_type = if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK"), "AAA", fillnull)`
-`EVAL-command = if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(exe), exe, fillnull)`
-`EVAL-dvc = if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(dest), dest, fillnull)`
-`EVAL-result = if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(res), res, fillnull)`
-`EVAL-status = if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(res), res, fillnull)`
-`EVAL-object_id = if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(id), id, fillnull)`
-`EVAL-linux_ev_ch_mgmt_user = if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(AUID), AUID, if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(aiud), aiud, fillnull))`
-`EVAL-user_name = case(type IN ("ADD_GROUP") AND isnotnull(AUID), AUID, type IN ("ADD_GROUP") AND isnotnull(auid), auid, type IN ("DEL_GROUP") AND isnotnull(AUID), AUID, type IN ("DEL_GROUP") AND isnotnull(auid), auid, type IN ("ADD_USER") AND isnotnull(acct), acct, type IN ("DEL_USER") AND isnotnull(ID), ID, type IN ("GRP_MGMT") AND isnotnull(AUID), AUID, type IN ("GRP_MGMT") AND isnotnull(auid), auid, type IN ("USER_ACCT") AND isnotnull(AUID), AUID, type IN ("USER_ACCT") AND isnotnull(auid), auid, ((type=="USER_MGMT" AND op=="deleting-user-from-group") OR (type=="DEL_USER" AND op=="deleting user from group")) AND isnotnull(ID), ID,((type=="USER_MGMT" AND op=="add-user-to-group") OR (type=="ADD_USER" AND op=="adding user to group")) AND isnotnull(acct), acct,((type=="USER_MGMT" AND op=="changing-uid") OR (type=="USER_CHAUTHTOK" AND op=="changing uid")) AND isnotnull(AUID), AUID,((type=="USER_MGMT" AND op=="changing-uid") OR (type=="USER_CHAUTHTOK" AND op=="changing uid")) AND isnotnull(auid), auid, 1=1, fillnull)`
-`EVAL-object = case(type IN ("USER_ACCT") AND isnotnull(acct), acct, ((type=="USER_MGMT" AND op=="add-user-to-group") OR (type=="ADD_USER")) AND isnotnull(acct), acct, ((type=="USER_MGMT" AND op=="deleting-user-from-group") OR (type=="DEL_USER")) AND isnotnull(ID), ID, type IN ("DEL_GROUP") AND isnotnull(ID), ID,  type IN ("ADD_GROUP") AND isnotnull(ID), ID,  type IN ("GRP_MGMT") AND isnotnull(ID), ID, 1=1, fillnull)`
-`EVAL-object_category = case(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT"), "group", type IN ("ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK"), "user", 1=1, fillnull)`
-`EVAL-src_user_name = if(type IN ("ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(AUID), AUID, fillnull)`
+# DM Change:Account_Management
+EVAL-change_type = if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK"), "AAA", fillnull)
+EVAL-command = if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(exe), exe, fillnull)
+EVAL-dvc = if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(dest), dest, fillnull)
+EVAL-result = if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(res), res, fillnull)
+EVAL-status = if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(res), res, fillnull)
+EVAL-object_id = if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(id), id, fillnull)
+EVAL-linux_ev_ch_mgmt_user = if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(AUID), AUID, if(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT", "ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(aiud), aiud, fillnull))
+EVAL-user_name = case(type IN ("ADD_GROUP") AND isnotnull(AUID), AUID, type IN ("ADD_GROUP") AND isnotnull(auid), auid, type IN ("DEL_GROUP") AND isnotnull(AUID), AUID, type IN ("DEL_GROUP") AND isnotnull(auid), auid, type IN ("ADD_USER") AND isnotnull(acct), acct, type IN ("DEL_USER") AND isnotnull(ID), ID, type IN ("GRP_MGMT") AND isnotnull(AUID), AUID, type IN ("GRP_MGMT") AND isnotnull(auid), auid, type IN ("USER_ACCT") AND isnotnull(AUID), AUID, type IN ("USER_ACCT") AND isnotnull(auid), auid, ((type=="USER_MGMT" AND op=="deleting-user-from-group") OR (type=="DEL_USER" AND op=="deleting user from group")) AND isnotnull(ID), ID,((type=="USER_MGMT" AND op=="add-user-to-group") OR (type=="ADD_USER" AND op=="adding user to group")) AND isnotnull(acct), acct,((type=="USER_MGMT" AND op=="changing-uid") OR (type=="USER_CHAUTHTOK" AND op=="changing uid")) AND isnotnull(AUID), AUID,((type=="USER_MGMT" AND op=="changing-uid") OR (type=="USER_CHAUTHTOK" AND op=="changing uid")) AND isnotnull(auid), auid, 1=1, fillnull)
+EVAL-object = case(type IN ("USER_ACCT") AND isnotnull(acct), acct, ((type=="USER_MGMT" AND op=="add-user-to-group") OR (type=="ADD_USER")) AND isnotnull(acct), acct, ((type=="USER_MGMT" AND op=="deleting-user-from-group") OR (type=="DEL_USER")) AND isnotnull(ID), ID, type IN ("DEL_GROUP") AND isnotnull(ID), ID,  type IN ("ADD_GROUP") AND isnotnull(ID), ID,  type IN ("GRP_MGMT") AND isnotnull(ID), ID, 1=1, fillnull)
+EVAL-object_category = case(type IN ("ADD_GROUP", "DEL_GROUP", "GRP_MGMT", "USER_ACCT"), "group", type IN ("ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK"), "user", 1=1, fillnull)
+EVAL-src_user_name = if(type IN ("ADD_USER", "DEL_USER", "USER_MGMT", "USER_CHAUTHTOK") AND isnotnull(AUID), AUID, fillnull)
 
-`# DM Authentication:Authentication, DM Endpoint.Processes, DM Change:Account_Management`
-`EVAL-action = case(type=="USER_CMD" AND (res=="success" OR res=="1"), "allowed", type IN ("LOGIN", "USER_LOGIN", "USER_START", "CRED_ACQ") AND (res=="success" OR res=="1"), "success", type IN ("LOGIN", "USER_LOGIN", "USER_START", "CRED_ACQ") AND (res=="failed" OR res=="0"), "failure", (type IN ("GRP_MGMT", "USER_ACCT", "USER_CHAUTHTOK", "USER_MGMT") OR ((type=="DEL_USER" AND op=="deleting user from group") OR (type=="ADD_USER" AND op=="adding user to group"))) AND (res=="success" OR res=="1"), "modified", type IN ("DEL_USER", "DEL_GROUP") AND (res=="success" OR res=="1"), "deleted", type IN ("ADD_GROUP", "ADD_USER") AND (res=="success" OR res=="1"), "created", 1=1, fillnull)`
+# DM Authentication:Authentication, DM Endpoint.Processes, DM Change:Account_Management
+EVAL-action = case(type=="USER_CMD" AND (res=="success" OR res=="1"), "allowed", type IN ("LOGIN", "USER_LOGIN", "USER_START", "CRED_ACQ") AND (res=="success" OR res=="1"), "success", type IN ("LOGIN", "USER_LOGIN", "USER_START", "CRED_ACQ") AND (res=="failed" OR res=="0"), "failure", (type IN ("GRP_MGMT", "USER_ACCT", "USER_CHAUTHTOK", "USER_MGMT") OR ((type=="DEL_USER" AND op=="deleting user from group") OR (type=="ADD_USER" AND op=="adding user to group"))) AND (res=="success" OR res=="1"), "modified", type IN ("DEL_USER", "DEL_GROUP") AND (res=="success" OR res=="1"), "deleted", type IN ("ADD_GROUP", "ADD_USER") AND (res=="success" OR res=="1"), "created", 1=1, fillnull)
 
-`# DM Authentication:Authentication, DM Endpoint.Processes`
-`EVAL-user_id = case(type IN ("USER_CMD") AND isnotnull(auid), auid, type IN ("USER_START") AND isnotnull(acct), fillnull ,type IN ("USER_START") AND isnotnull(uid), uid, type IN ("LOGIN", "USER_LOGIN", "CRED_ACQ") AND isnotnull(auid), auid, 1=1, fillnull)`
-`EVAL-user = case(type=="USER_CMD" AND isnotnull(AUID), AUID, type IN ("USER_LOGIN", "LOGIN") AND isnotnull(AUID), AUID, type IN ("USER_START") AND isnotnull(acct), acct, type IN ("ADD_GROUP") AND isnotnull(AUID), AUID, type IN ("ADD_GROUP") AND isnotnull(auid), auid, type IN ("DEL_GROUP") AND isnotnull(AUID), AUID, type IN ("DEL_GROUP") AND isnotnull(auid), auid, type IN ("ADD_USER") AND isnotnull(acct), acct, type IN ("DEL_USER") AND isnotnull(ID), ID, type IN ("GRP_MGMT") AND isnotnull(AUID), AUID, type IN ("GRP_MGMT") AND isnotnull(auid), auid, type IN ("USER_ACCT") AND isnotnull(AUID), AUID, type IN ("USER_ACCT") AND isnotnull(auid), auid, ((type=="USER_MGMT" AND op=="deleting-user-from-group") OR (type=="DEL_USER" AND op=="deleting user from group")) AND isnotnull(ID), ID,((type=="USER_MGMT" AND op=="add-user-to-group") OR (type=="ADD_USER" AND op=="adding user to group")) AND isnotnull(acct), acct,((type=="USER_MGMT" AND op=="changing-uid") OR (type=="USER_CHAUTHTOK" AND op=="changing uid")) AND isnotnull(AUID), AUID,((type=="USER_MGMT" AND op=="changing-uid") OR (type=="USER_CHAUTHTOK" AND op=="changing uid")) AND isnotnull(auid), auid, 1=1, fillnull)  `
+# DM Authentication:Authentication, DM Endpoint.Processes
+EVAL-user_id = case(type IN ("USER_CMD") AND isnotnull(auid), auid, type IN ("USER_START") AND isnotnull(acct), fillnull ,type IN ("USER_START") AND isnotnull(uid), uid, type IN ("LOGIN", "USER_LOGIN", "CRED_ACQ") AND isnotnull(auid), auid, 1=1, fillnull)
+EVAL-user = case(type=="USER_CMD" AND isnotnull(AUID), AUID, type IN ("USER_LOGIN", "LOGIN") AND isnotnull(AUID), AUID, type IN ("USER_START") AND isnotnull(acct), acct, type IN ("ADD_GROUP") AND isnotnull(AUID), AUID, type IN ("ADD_GROUP") AND isnotnull(auid), auid, type IN ("DEL_GROUP") AND isnotnull(AUID), AUID, type IN ("DEL_GROUP") AND isnotnull(auid), auid, type IN ("ADD_USER") AND isnotnull(acct), acct, type IN ("DEL_USER") AND isnotnull(ID), ID, type IN ("GRP_MGMT") AND isnotnull(AUID), AUID, type IN ("GRP_MGMT") AND isnotnull(auid), auid, type IN ("USER_ACCT") AND isnotnull(AUID), AUID, type IN ("USER_ACCT") AND isnotnull(auid), auid, ((type=="USER_MGMT" AND op=="deleting-user-from-group") OR (type=="DEL_USER" AND op=="deleting user from group")) AND isnotnull(ID), ID,((type=="USER_MGMT" AND op=="add-user-to-group") OR (type=="ADD_USER" AND op=="adding user to group")) AND isnotnull(acct), acct,((type=="USER_MGMT" AND op=="changing-uid") OR (type=="USER_CHAUTHTOK" AND op=="changing uid")) AND isnotnull(AUID), AUID,((type=="USER_MGMT" AND op=="changing-uid") OR (type=="USER_CHAUTHTOK" AND op=="changing uid")) AND isnotnull(auid), auid, 1=1, fillnull)  
+```
 
 # Pros and Cons
 
