@@ -257,6 +257,8 @@ Note: similar false positives as before.
 
 ![image](https://user-images.githubusercontent.com/102901325/174805304-e039d9cc-23fe-4763-b6cd-88006a27da4f.png)
 
+# Splunk Add-On for Linux (SAL)
+
 # Pros and Cons
 
 ## Auditd
